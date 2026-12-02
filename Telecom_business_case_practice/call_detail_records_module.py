@@ -14,3 +14,8 @@ def cdr_function(spark):
 
     cdr_df.printSchema()
     cdr_df.show()
+
+    # data cleaning: Remove duplicates
+    cdr_df_dup = cdr_df.dropDuplicates(["customer_id","call_start_time", "call_end_time"])
+    print("Duplicate removed----")
+    cdr_df_dup.show()
