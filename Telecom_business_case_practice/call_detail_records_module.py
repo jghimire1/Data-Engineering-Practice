@@ -42,3 +42,6 @@ print("Removing Null values to appropriate values---")
     print("Converting call_type column to lower_case---")
     cdr_df_final.show()
 
+ # Write Cleaned Data to Hive tables
+    cdr_df_final.write.mode("overwrite").saveAsTable("telecom_db.cleaned_cdr_data")
+
