@@ -37,5 +37,8 @@ def cdr_function(spark):
 print("Removing Null values to appropriate values---")
     cdr_df_fillna.show()
 
-
+# standarize data formats: Trim whitespaces and convert to lowercase
+    cdr_df_final = cdr_df_fillna.withColumn("calltype", trim(lower(col("call_type"))))
+    print("Converting call_type column to lower_case---")
+    cdr_df_final.show()
 
