@@ -19,3 +19,17 @@ def cdr_function(spark):
     cdr_df_dup = cdr_df.dropDuplicates(["customer_id","call_start_time", "call_end_time"])
     print("Duplicate removed----")
     cdr_df_dup.show()
+
+
+    # Handle Null values: Replace Nulls with Default Values
+    cdr_df_fillna = (
+        cdr_df_dup
+        .withColumn("call_end_time", col("call_end_time").cast("string"))
+        .fillna({
+            "call_end_time": "unknown",
+            "call_duration": 0,
+            "call_status": "incomplete"
+        })
+        # Replaces any exact string match of "dropped" with "incomplete"
+        .replace("dropped", "incomplete", subset=["call_status"])
+    )
