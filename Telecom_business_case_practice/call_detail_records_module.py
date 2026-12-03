@@ -45,3 +45,11 @@ print("Removing Null values to appropriate values---")
  # Write Cleaned Data to Hive tables
     cdr_df_final.write.mode("overwrite").saveAsTable("telecom_db.cleaned_cdr_data")
 
+ # check record counts between source and target.
+    source_cdr_count = cdr_df_final.count()
+    target_cdr_count = spark.sql("SELECT COUNT(*) FROM telecom_db.cleaned_cdr_data").collect()[0][0]
+
+    if source_cdr_count == target_cdr_count:
+        print("CDR data is complete and consistent.")
+    else:
+        print("Data inconsistency detected in CDR records.")
