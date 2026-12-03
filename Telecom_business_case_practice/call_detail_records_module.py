@@ -33,3 +33,9 @@ def cdr_function(spark):
         # Replaces any exact string match of "dropped" with "incomplete"
         .replace("dropped", "incomplete", subset=["call_status"])
     )
+    
+print("Removing Null values to appropriate values---")
+    cdr_df_fillna.show()
+
+
+
