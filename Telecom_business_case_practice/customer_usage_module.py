@@ -19,3 +19,7 @@ def customer_usage(spark):
     print("Data with removed duplicates------")
     usage_df_dup.show()
 
+    # Handle Null values: Replace Nulls with default values
+    usage_df_null = usage_df_dup.fillna({"data_used_gb":0.0, "voice_minutes_used": 0})
+    print("Removed null value to appropriate value----")
+    usage_df_null.show()
