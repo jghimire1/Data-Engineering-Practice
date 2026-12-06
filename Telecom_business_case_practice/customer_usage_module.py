@@ -32,3 +32,7 @@ def customer_usage(spark):
     usage_df_cleaned.show()
  # write cleaned data to Hive tables
     usage_df_cleaned.write.mode("overwrite").saveAsTable("telecom_db.cleaned_usage_data")
+# check the records counts between source and the target database table
+    source_usage_count = usage_df_cleaned.count()
+    target_usage_count = spark.sql("SELECT COUNT(*) FROM telecom_db.cleaned_usage_data").collect()[0][0]
+
