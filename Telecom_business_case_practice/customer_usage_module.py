@@ -30,3 +30,5 @@ def customer_usage(spark):
 
     print("Removed total charges null and replacing with 0.0 if any")
     usage_df_cleaned.show()
+ # write cleaned data to Hive tables
+    usage_df_cleaned.write.mode("overwrite").saveAsTable("telecom_db.cleaned_usage_data")
