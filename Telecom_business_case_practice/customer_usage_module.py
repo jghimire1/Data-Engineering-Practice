@@ -36,3 +36,9 @@ def customer_usage(spark):
     source_usage_count = usage_df_cleaned.count()
     target_usage_count = spark.sql("SELECT COUNT(*) FROM telecom_db.cleaned_usage_data").collect()[0][0]
 
+    if source_usage_count == target_usage_count:
+        print("Customer usage data is complete and consistent.")
+    else:
+        print("Data inconsistency detected in customer usage records.")
+
+
