@@ -10,3 +10,6 @@ def main():
 
     #cdr_function(spark)
     customer_usage(spark)
+
+if __name__ == '__main__':
+    main()
