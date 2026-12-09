@@ -10,3 +10,5 @@ select * from employee limit 5;
 create or replace stage bootcamp.snow.employee_stage
 URL = 's3://janardan-bootcamp-123/snowflake_data/'
 FILE_FORMAT = (TYPE = CSV);
+
+LIST @bootcamp.snow.employee_stage;
