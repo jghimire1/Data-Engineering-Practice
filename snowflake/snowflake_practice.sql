@@ -5,3 +5,8 @@ create or replace table employee (employee_id int, name varchar, salary bigint, 
 
 -- loaded snowflake table using UI 
 select * from employee limit 5;
+
+--CREATE STAGE 
+create or replace stage bootcamp.snow.employee_stage
+URL = 's3://janardan-bootcamp-123/snowflake_data/'
+FILE_FORMAT = (TYPE = CSV);
