@@ -12,3 +12,6 @@ URL = 's3://janardan-bootcamp-123/snowflake_data/'
 FILE_FORMAT = (TYPE = CSV);
 
 LIST @bootcamp.snow.employee_stage;
+
+-- COPYING DATA FROM SNOWFLAKE TABLE TO S3 DIRECTORY 
+USE SCHEMA bootcamp.snow;
