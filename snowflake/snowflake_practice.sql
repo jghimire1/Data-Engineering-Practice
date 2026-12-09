@@ -15,3 +15,15 @@ LIST @bootcamp.snow.employee_stage;
 
 -- COPYING DATA FROM SNOWFLAKE TABLE TO S3 DIRECTORY 
 USE SCHEMA bootcamp.snow;
+
+-- Unload the table data into your S3 stage
+COPY INTO @bootcamp.snow.employee_stage/employee_data_
+FROM employee
+FILE_FORMAT = (
+  TYPE = 'CSV'
+  FIELD_DELIMITER = ','
+  FIELD_OPTIONALLY_ENCLOSED_BY = '"'
+  COMPRESSION = 'NONE'
+)
+HEADER = TRUE
+OVERWRITE = TRUE;
