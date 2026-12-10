@@ -27,3 +27,8 @@ FILE_FORMAT = (
 )
 HEADER = TRUE
 OVERWRITE = TRUE;
+
+-- 2. Create a listing table in database bootcamp and in schema snow.
+-- sql command in redshift 
+create database IF NOT EXISTS bootcamp; 
+create SCHEMA IF NOT EXISTS bootcamp.snow;
