@@ -51,3 +51,10 @@ FORMAT AS CSV
 IGNOREHEADER 1
 DATEFORMAT 'YYYY-MM-DD';
 
+select * from snow.employee_listing;
+
+-- unloading data from redshift table to s3 directory 
+UNLOAD ('SELECT * FROM snow.employee_listing')
+TO 's3://janardan-bootcamp-123/redshift/output/employee_listing/'
+IAM_ROLE 'arn:aws:iam::169523632313:role/redshift_admin'
+FORMAT AS PARQUET;
