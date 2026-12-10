@@ -32,3 +32,13 @@ OVERWRITE = TRUE;
 -- sql command in redshift 
 create database IF NOT EXISTS bootcamp; 
 create SCHEMA IF NOT EXISTS bootcamp.snow;
+
+
+-- creating employee_listing table 
+CREATE TABLE IF NOT EXISTS snow.employee_listing (
+    employee_id   INT NOT NULL,
+    name          VARCHAR(50),
+    salary        BIGINT,
+    department_id INT,
+    joining_date  DATE
+);
