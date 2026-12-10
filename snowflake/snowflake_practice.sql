@@ -42,3 +42,12 @@ CREATE TABLE IF NOT EXISTS snow.employee_listing (
     department_id INT,
     joining_date  DATE
 );
+
+-- copying data from the s3 bucket to redshift table
+COPY bootcamp.snow.employee_listing
+FROM 's3://janardan-bootcamp-123/snowflake_data/employee_data__0_0_0.csv'
+IAM_ROLE 'arn:aws:iam::169523632313:role/redshift_admin'
+FORMAT AS CSV
+IGNOREHEADER 1
+DATEFORMAT 'YYYY-MM-DD';
+
