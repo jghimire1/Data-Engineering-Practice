@@ -63,3 +63,5 @@ CREATE OR REPLACE STAGE bootcamp.snow.employee_listing_parquet_stage
   URL = 's3://janardan-bootcamp-123/redshift/output/employee_listing/'
   FILE_FORMAT = (TYPE = 'PARQUET');
 
+-- Confirm Snowflake sees the Parquet chunks
+LIST @bootcamp.snow.employee_listing_parquet_stage;
