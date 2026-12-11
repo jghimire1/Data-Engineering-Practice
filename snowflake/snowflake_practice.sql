@@ -65,3 +65,14 @@ CREATE OR REPLACE STAGE bootcamp.snow.employee_listing_parquet_stage
 
 -- Confirm Snowflake sees the Parquet chunks
 LIST @bootcamp.snow.employee_listing_parquet_stage;
+
+-- creating destination table to copy data from parquet stage. 
+CREATE OR REPLACE TABLE bootcamp.snow.employee_listing (
+    employee_id   INT,
+    name          VARCHAR(50),
+    salary        BIGINT,
+    department_id INT,
+    joining_date  DATE
+);
+
+
