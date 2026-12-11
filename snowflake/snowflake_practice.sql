@@ -58,3 +58,8 @@ UNLOAD ('SELECT * FROM snow.employee_listing')
 TO 's3://janardan-bootcamp-123/redshift/output/employee_listing/'
 IAM_ROLE 'arn:aws:iam::169523632313:role/redshift_admin'
 FORMAT AS PARQUET;
+
+CREATE OR REPLACE STAGE bootcamp.snow.employee_listing_parquet_stage
+  URL = 's3://janardan-bootcamp-123/redshift/output/employee_listing/'
+  FILE_FORMAT = (TYPE = 'PARQUET');
+
