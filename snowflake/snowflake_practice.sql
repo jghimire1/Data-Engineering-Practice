@@ -88,3 +88,6 @@ FROM (
 )
 FILE_FORMAT = (TYPE = 'PARQUET')
 PATTERN= '.*.parquet';
+
+SELECT * 
+FROM bootcamp.snow.employee_listing;
