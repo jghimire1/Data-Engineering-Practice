@@ -75,4 +75,16 @@ CREATE OR REPLACE TABLE bootcamp.snow.employee_listing (
     joining_date  DATE
 );
 
-
+-- copying data from parquet stage to employee_listing table 
+COPY INTO bootcamp.snow.employee_listing 
+FROM (
+  SELECT 
+    $1:employee_id::INT,
+    $1:name::VARCHAR(50),
+    $1:salary::BIGINT,
+    $1:department_id::INT,
+    $1:joining_date::DATE
+  FROM @bootcamp.snow.employee_listing_parquet_stage
+)
+FILE_FORMAT = (TYPE = 'PARQUET')
+PATTERN= '.*.parquet';
