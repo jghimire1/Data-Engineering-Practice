@@ -67,3 +67,5 @@ t.$1:main:temp,
 t.$1:time,
 t.$1:weather[0]:main
 FROM @DEMO.DEMO_SCHEMA.weather_stage/weather.json t);
+
+select * from DEMO.DEMO_SCHEMA.WEATHER limit 1;
