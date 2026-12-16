@@ -13,3 +13,5 @@ WITH
 create or replace stage DEMO.DEMO_SCHEMA.weather_stage
 URL='s3://janardan-bootcamp-123/snowflake_data/'
 FILE_FORMAT = (TYPE=JSON);   -- defaul format is CSV
+
+LIST @DEMO.DEMO_SCHEMA.weather_stage;  --LIST @BOOTCAMP.TEST.S3_STAGE;
