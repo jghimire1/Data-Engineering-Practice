@@ -21,3 +21,6 @@ create or replace table demo.demo_schema.weathertable(data variant);
 
 copy into demo.demo_schema.weathertable 
 from @demo.demo_schema.weather_stage/weather.json;
+
+-- Querying the weather table 
+select * from DEMO.DEMO_SCHEMA.WEATHERTABLE limit 20;
