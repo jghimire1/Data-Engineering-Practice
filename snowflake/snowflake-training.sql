@@ -18,3 +18,6 @@ LIST @DEMO.DEMO_SCHEMA.weather_stage;  --LIST @BOOTCAMP.TEST.S3_STAGE;
 
 --VARIANT TYPE 
 create or replace table demo.demo_schema.weathertable(data variant); 
+
+copy into demo.demo_schema.weathertable 
+from @demo.demo_schema.weather_stage/weather.json;
