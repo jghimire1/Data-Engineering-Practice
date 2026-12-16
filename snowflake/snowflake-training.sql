@@ -37,4 +37,18 @@ data:main:temp,
 data:weather[0]:main
 from DEMO.DEMO_SCHEMA.WEATHERTABLE limit 1
 
+-- Query data directly from stage and customize table 
+-- copy into from stage 
+-- creating end table WEATHER 
+CREATE OR REPLACE TABLE DEMO.DEMO_SCHEMA.WEATHER (
+CITYNAME STRING,
+LAT FLOAT,
+LON FLOAT,
+CLOUDS INTEGER,
+HUMIDITY INTEGER,
+PRESSURE FLOAT,
+TEMP FLOAT,
+TIME TIMESTAMP,
+WEATHER STRING
+);
 
