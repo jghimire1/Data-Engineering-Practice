@@ -29,3 +29,12 @@ select data:city:findname from demo.demo_schema.weathertable limit 1;
 
 select data:city:findname, data:city:coord:lat, data:city:coord:lon, 
 from demo.demo_schema.weathertable limit 1;
+
+select data:city:findname, data:city:coord:lat, 
+data:city:coord:lon,data:main:pressure,
+data:main:humidity,
+data:main:temp,
+data:weather[0]:main
+from DEMO.DEMO_SCHEMA.WEATHERTABLE limit 1
+
+
