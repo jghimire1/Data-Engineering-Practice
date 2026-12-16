@@ -15,3 +15,6 @@ URL='s3://janardan-bootcamp-123/snowflake_data/'
 FILE_FORMAT = (TYPE=JSON);   -- defaul format is CSV
 
 LIST @DEMO.DEMO_SCHEMA.weather_stage;  --LIST @BOOTCAMP.TEST.S3_STAGE;
+
+--VARIANT TYPE 
+create or replace table demo.demo_schema.weathertable(data variant); 
