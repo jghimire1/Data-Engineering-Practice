@@ -26,3 +26,6 @@ from @demo.demo_schema.weather_stage/weather.json;
 select * from DEMO.DEMO_SCHEMA.WEATHERTABLE limit 20;
 
 select data:city:findname from demo.demo_schema.weathertable limit 1;
+
+select data:city:findname, data:city:coord:lat, data:city:coord:lon, 
+from demo.demo_schema.weathertable limit 1;
