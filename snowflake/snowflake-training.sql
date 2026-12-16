@@ -8,3 +8,8 @@ WITH
     AUTO_SUSPEND = 300
     AUTO_RESUME = TRUE
     INITIALLY_SUSPENDED = TRUE;
+
+--CREATE STAGE 
+create or replace stage DEMO.DEMO_SCHEMA.weather_stage
+URL='s3://janardan-bootcamp-123/snowflake_data/'
+FILE_FORMAT = (TYPE=JSON);   -- defaul format is CSV
