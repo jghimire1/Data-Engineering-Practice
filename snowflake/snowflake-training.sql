@@ -52,3 +52,18 @@ TIME TIMESTAMP,
 WEATHER STRING
 );
 
+-- copying data from weather stage 
+COPY INTO DEMO.DEMO_SCHEMA.WEATHER
+FROM
+(
+select
+t.$1:city:findname,
+t.$1:city:coord:lat,
+t.$1:city:coord:lon,
+t.$1:clouds:all,
+t.$1:main:humidity,
+t.$1:main:pressure,
+t.$1:main:temp,
+t.$1:time,
+t.$1:weather[0]:main
+FROM @DEMO.DEMO_SCHEMA.weather_stage/weather.json t);
